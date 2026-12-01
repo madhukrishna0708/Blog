@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madhu's Journal</title>
+  <style>
+    :root {
+      --wash: #f3f0fa;
+      --wash-deep: #e8e2f5;
+      --paper: #ffffff;
+      --ink: #302a40;
+      --muted: #766f89;
+      --violet: #6d5bd0;
+      --violet-soft: #efebff;
+      --mint: #3ea27b;
+      --rule: #e6e0f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(109, 91, 208, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 90%, rgba(62, 162, 123, 0.14), transparent 40%),
+        linear-gradient(170deg, var(--wash), var(--wash-deep));
+    }
+
+    .shell { width: min(100%, 620px); }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--violet);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      line-height: 1.2;
+      background: linear-gradient(115deg, #302a40, var(--violet) 65%, #9a86e8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro > p:last-child {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .post {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: 34px 32px;
+      box-shadow: 0 22px 45px -26px rgba(48, 42, 64, 0.3);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .post::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--violet), var(--mint));
+    }
+
+    .post::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      top: -55px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1px solid rgba(109, 91, 208, 0.14);
+      box-shadow: 0 0 0 22px rgba(62, 162, 123, 0.06);
+      pointer-events: none;
+    }
+
+    .post:hover,
+    .post:focus-visible {
+      transform: translateY(-5px);
+      border-color: #c9bff2;
+      box-shadow: 0 30px 55px -26px rgba(48, 42, 64, 0.42);
+      outline: none;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .post h2 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+
+    .excerpt {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .read {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--violet);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .read .arrow {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--violet-soft);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .post:hover .arrow { transform: translateX(5px); background: #ded5fa; }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <p class="kicker">Student Diaries</p>
+      <h1>Madhu's Journal</h1>
+      <p>Notes on growing, learning and trying again.</p>
+    </header>
+
+    <a class="post" href="learning.html">
+      <span class="label">Growth Mindset</span>
+      <h2>Learning from Failure: A Student's Perspective</h2>
+      <p class="excerpt">Why failure is not the end of the journey, but a lesson that makes us stronger.</p>
+      <span class="read">Read the blog <span class="arrow">→</span></span>
+    </a>
+
+    <footer>One story so far · More to come</footer>
+  </main>
+</body>
+</html>
